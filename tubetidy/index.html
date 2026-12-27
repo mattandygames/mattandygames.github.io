@@ -3,28 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MattAndy Games</title>
-  <meta name="description" content="Relaxing puzzle games for Android by MattAndy Games.">
-  <link rel="icon" href="tubetidy/icon.png">
-  <link rel="stylesheet" href="style.css">
+  <title>Tube Tidy: Color Water Sort – free Android game</title>
+  <meta name="description" content="A calm color-sorting puzzle by MattAndy Games. Free on Google Play.">
+  <meta property="og:title" content="Tube Tidy: Color Water Sort">
+  <meta property="og:description" content="A calm color-sorting puzzle. Free on Google Play.">
+  <meta property="og:image" content="https://mattandygames.github.io/tubetidy/icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    main { max-width: 440px; text-align: center; }
+    .icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+    h1 { margin: 18px 0 4px; font-size: 28px; }
+    .btn {
+      display: block; margin: 24px 0 12px; padding: 17px 20px; border-radius: 999px;
+      background: #be185d; color: #fff; font-size: 19px; font-weight: 700; text-decoration: none;
+    }
+    .btn:active { background: #9d174d; }
+    .second { display: inline-block; padding: 10px; }
+    ul { list-style: none; margin: 20px 0 0; padding: 0; }
+    .help {
+      margin: 28px 0 0; padding: 16px 18px; border-radius: 18px; text-align: left; font-size: 15px;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.15);
+    }
+    .help p:last-child { margin: 0; }
+    .help.on { border-color: var(--accent); }
+  </style>
 </head>
 <body>
 <main>
-  <h1>MattAndy Games</h1>
-  <p class="muted">Small, relaxing puzzle games for Android.</p>
+  <img class="icon" src="icon.png" alt="Tube Tidy icon">
+  <h1>Tube Tidy</h1>
+  <p class="muted">Color Water Sort by MattAndy Games</p>
 
-  <div class="card">
-    <img src="tubetidy/icon.png" alt="Tube Tidy icon">
-    <div>
-      <h2>Tube Tidy</h2>
-      <p>Pour colorful liquids between tubes until every tube holds a single color. Endless levels, made for short, calm breaks.</p>
-      <a href="tubetidy/privacy.html">Privacy policy</a>
-    </div>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.mattandygames.tubetidy">Play free on Google Play</a>
+  <a class="second" id="web" href="https://play.google.com/store/apps/details?id=com.mattandygames.tubetidy">Open the store page instead</a>
+
+  <ul>
+    <li>🧪 Calm color-sorting puzzles</li>
+    <li>⭐ Earn stars and style your lab</li>
+    <li>📱 For Android phones and tablets</li>
+  </ul>
+
+  <div class="help" id="help">
+    <p><strong>Google Play didn’t open?</strong></p>
+    <p>Tap the menu (⋮) in the corner and choose “Open in browser”. Or open Google Play and search for <strong>Tube Tidy Color Water Sort</strong>.</p>
   </div>
 
-  <footer>
-    Contact: <a href="mailto:mateuszgames.dev@gmail.com">mateuszgames.dev@gmail.com</a>
-  </footer>
+  <footer><a href="privacy.html">Privacy policy</a></footer>
 </main>
+<script>
+  // Skąd przyszedł gracz: ?s=ig (bio), ?s=story, ?s=fb, ?s=tt, ?s=yt. Tylko dopisek do linku sklepu, bez śledzenia.
+  (function () {
+    var SOURCES = {
+      ig: ['instagram', 'bio'], story: ['instagram', 'story'],
+      fb: ['facebook', 'page'], tt: ['tiktok', 'bio'], yt: ['youtube', 'channel']
+    };
+    var m = /[?&]s=([a-z]+)/.exec(location.search);
+    var src = (m && Object.prototype.hasOwnProperty.call(SOURCES, m[1])) ? SOURCES[m[1]] : ['website', 'page'];
+    var q = 'id=com.mattandygames.tubetidy&referrer=' +
+      encodeURIComponent('utm_source=' + src[0] + '&utm_medium=' + src[1]);
+    var web = 'https://play.google.com/store/apps/details?' + q;
+    var play = document.getElementById('play');
+    document.getElementById('web').href = web;
+    play.href = /Android/i.test(navigator.userAgent)
+      ? 'intent://details?' + q + '#Intent;scheme=market;action=android.intent.action.VIEW;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+      : web;
+    play.addEventListener('click', function () {
+      // Strona nadal widoczna po chwili = sklep się nie otworzył, więc podświetl podpowiedź.
+      setTimeout(function () {
+        if (!document.hidden) document.getElementById('help').className = 'help on';
+      }, 1500);
+    });
+  })();
+</script>
 </body>
 </html>
